@@ -93,7 +93,7 @@ dialog{color:var(--ink);width:min(calc(100% - 1.5rem),36rem);max-height:90dvh;ba
       <label class="field">酒店及宴会厅<input name="venue" maxlength="80" placeholder="酒店名称 · 宴会厅" required></label>
       <label class="field full">详细地址<input name="address" maxlength="120" placeholder="城市、区、街道门牌号" required></label>
       <label class="field full">邀请语（选填）<textarea name="message" maxlength="250" rows="2" placeholder="我们要结婚了。想邀请您来见证我们的婚礼。"></textarea></label>
-      <label class="field full">婚纱照（选填，最多 4 张）<input id="files" type="file" accept="image/*" multiple></label>
+      <label class="field full">婚纱照（选填，最多 4 张）<input id="files" type="file" accept="image/*,.heic,.heif" aria-describedby="photo-help" multiple><span id="photo-help">每张最大 100 MB，选入后会自动压缩。</span></label>
     </div>
     <div class="photos" id="photos" aria-label="已选照片"></div>
     <div class="field music-upload">
@@ -199,34 +199,39 @@ $('edit').addEventListener('click', () => editor.showModal());
 $('close').addEventListener('click', () => editor.close());
 if (editKey && !saved) editor.showModal();
 
-function resizePhoto(file) {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const image = new Image();
-    image.onload = () => {
-      try {
-        const scale = Math.min(1, 1400 / Math.max(image.width, image.height));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.max(1, Math.round(image.width * scale));
-        canvas.height = Math.max(1, Math.round(image.height * scale));
-        const context = canvas.getContext('2d');
-        context.fillStyle = '#fff';
-        context.fillRect(0, 0, canvas.width, canvas.height);
-        context.drawImage(image, 0, 0, canvas.width, canvas.height);
-        let quality = .86;
-        let encoded = canvas.toDataURL('image/jpeg', quality);
-        while (encoded.length > 580000 && quality > .42) {
-          quality -= .11;
-          encoded = canvas.toDataURL('image/jpeg', quality);
-        }
-        if (encoded.length > 580000) throw new Error('Too large');
-        resolve(encoded);
-      } catch (error) { reject(error); }
-      finally { URL.revokeObjectURL(url); }
-    };
-    image.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Invalid image')); };
+const MAX_PHOTO_BYTES = 100 * 1024 * 1024;
+const MAX_PHOTO_DATA_LENGTH = 580000;
+
+async function resizePhoto(file) {
+  const url = URL.createObjectURL(file);
+  const image = new Image();
+  const canvas = document.createElement('canvas');
+  try {
     image.src = url;
-  });
+    try { await image.decode(); } catch { throw new Error('decode'); }
+    const context = canvas.getContext('2d', { alpha: false });
+    if (!context) throw new Error('encode');
+
+    const maxSide = Math.max(image.naturalWidth, image.naturalHeight);
+    for (const dimension of [1800, 1400, 1100, 850, 650]) {
+      const scale = Math.min(1, dimension / maxSide);
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+      context.fillStyle = '#fff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      for (const quality of [.88, .75, .62]) {
+        const encoded = canvas.toDataURL('image/jpeg', quality);
+        if (encoded.startsWith('data:image/jpeg;base64,') && encoded.length <= MAX_PHOTO_DATA_LENGTH) {
+          return encoded;
+        }
+      }
+    }
+    throw new Error('encode');
+  } finally {
+    canvas.width = canvas.height = 0;
+    URL.revokeObjectURL(url);
+  }
 }
 
 function showPhotos() {
@@ -254,19 +259,31 @@ $('files').addEventListener('change', async (event) => {
     return;
   }
   processing = true;
-  $('publish').disabled = $('preview').disabled = true;
-  $('editor-status').textContent = '正在处理照片…';
-  let failed = 0;
-  for (const file of picked) {
-    try {
-      if (file.size > 25 * 1024 * 1024) throw new Error('Too large');
-      photos.push(await resizePhoto(file));
-    } catch { failed++; }
+  event.target.disabled = $('publish').disabled = $('preview').disabled = true;
+  const issues = [];
+  try {
+    for (const [index, file] of picked.entries()) {
+      $('editor-status').textContent = `正在处理第 ${index + 1} / ${picked.length} 张照片…`;
+      if (file.size > MAX_PHOTO_BYTES) {
+        issues.push(`${file.name} 超过 100 MB。`);
+        continue;
+      }
+      try {
+        photos.push(await resizePhoto(file));
+      } catch (error) {
+        if (error.message === 'decode') {
+          issues.push(`${file.name} 无法解码。请导出为 JPG、PNG 或 WebP 后重试。`);
+        } else {
+          issues.push(`${file.name} 压缩失败。请缩小原图的像素尺寸后重试。`);
+        }
+      }
+    }
+  } finally {
+    processing = false;
+    event.target.disabled = $('publish').disabled = $('preview').disabled = false;
+    $('editor-status').textContent = issues.join(' ');
+    showPhotos();
   }
-  processing = false;
-  $('publish').disabled = $('preview').disabled = false;
-  $('editor-status').textContent = failed ? `${failed} 张照片无法读取。请尝试 25 MB 以内的 JPG、PNG 或 WebP。` : '';
-  showPhotos();
 });
 
 $('music-file').addEventListener('change', (event) => {
