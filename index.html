@@ -43,6 +43,25 @@ dialog{color:var(--ink);width:min(calc(100% - 1.5rem),36rem);max-height:90dvh;ba
 .ornament{color:#a13329}.letter-wish{margin:1.15rem 0 0;color:var(--red);font:600 1.14rem var(--kai);letter-spacing:.05em}.countdown-wish{text-align:center;margin:1.25rem 0 0;color:#fff1e3;font:600 1.1rem var(--kai);letter-spacing:.09em}.closing-wish{color:#f9ded2;margin:.4rem 0 1rem;letter-spacing:.08em}
 .calendar-card{position:relative;isolation:isolate;overflow:hidden}.calendar-photo,.calendar-card.has-photo::before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%;pointer-events:none}.calendar-photo{z-index:-2}.calendar-card.has-photo::before{content:"";z-index:-1;background:linear-gradient(155deg,#581e19b8,#491a17f0)}.calendar-card.has-photo{color:#fff9eb;background:#77372d;border-color:#a15848}.calendar-card.has-photo .card-head{border-color:#fedac37a;color:#fff5e4}.calendar-card.has-photo .card-head>span,.calendar-card.has-photo .calendar th,.calendar-card.has-photo .event-times{color:#ffe5cc}.calendar-card.has-photo .calendar time{color:#7e231a;background:#ffebcb;box-shadow:0 0 0 3px #ffe4c64d}.calendar-card.has-photo .button.secondary{color:#fff0da;border-color:#e1af93}.calendar-card.has-photo .button.secondary:hover{background:#fff1cf26}
 @media(max-width:660px){.cover-flourishes span:first-child{left:4%;top:9%}.cover-flourishes span:last-child{right:5%;top:13%}.gallery{width:calc(100% - 1rem)}.gallery-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;padding:.5rem .65rem 0}.gallery-grid figure:nth-child(n){grid-column:1;width:93%;justify-self:start;margin:0;rotate:-2.7deg}.gallery-grid figure:nth-child(6n+2),.gallery-grid figure:nth-child(6n+5){width:78%;justify-self:end;rotate:3deg}.gallery-grid figure:nth-child(6n+3){width:86%;justify-self:center;rotate:-1.8deg}.gallery-grid figure:nth-child(6n+4){width:96%;justify-self:end;rotate:1.3deg}.gallery-grid figure:nth-child(6n+6){width:88%;rotate:-1.9deg}}
+/* Paper ornaments sit on the picture frames, away from the faces. */
+.gallery-grid figure:nth-child(n)::before{z-index:0}
+.gallery-ornament{position:absolute;z-index:1;top:-.87rem;left:clamp(.65rem,4vw,1.5rem);width:clamp(1.7rem,6vw,3.1rem);height:clamp(1.45rem,5vw,2.4rem);pointer-events:none}
+.gallery-grid figure:nth-child(even) .gallery-ornament{left:auto;right:clamp(.65rem,4vw,1.5rem)}
+.gallery-ornament--lantern{width:clamp(1.6rem,5vw,2.5rem);border:1px solid #ad3e2c;border-radius:42%;background:repeating-linear-gradient(90deg,#9b2c24 0px,#c64733 5px,#ae3227 9px);box-shadow:inset 0 0 0 2px #e6a0625e,0 2px 5px #60302732;rotate:-8deg}
+.gallery-ornament--lantern::before,.gallery-ornament--lantern::after{content:"";position:absolute;left:34%;width:32%;background:#b78046}.gallery-ornament--lantern::before{top:-.22rem;height:.21rem}.gallery-ornament--lantern::after{bottom:-.58rem;height:.56rem;border-bottom:2px solid #a53327}
+.gallery-ornament--fan{border-radius:95% 95% 4px 4px;border:1px solid #b1472a;background:repeating-conic-gradient(from 270deg at 50% 100%,#b6382b 0 9deg,#e9aa73 9deg 11deg,#d5654c 11deg 20deg);box-shadow:0 2px 5px #7b3c2a32;rotate:-14deg}
+.gallery-ornament--flower{font:700 clamp(1.9rem,5vw,3.2rem)/1 Georgia,serif;color:#c25143;text-shadow:0 1px #fff2df;rotate:-12deg}
+.gallery-ornament--flower::before{content:"✿";position:absolute;left:0;top:0}.gallery-ornament--flower::after{content:"✿";position:absolute;left:70%;top:45%;font-size:.65em;color:#c28a51}
+.photo-stamp--tag{min-width:auto;aspect-ratio:auto;padding:.35rem .62rem;border:1px solid #ad3328;border-radius:2px;background:#fff0d7;color:#a13329;font-size:clamp(.85rem,3vw,1.2rem);letter-spacing:.08em;white-space:nowrap;rotate:-3deg}
+.photo-stamp--seal{padding:.3rem;font-size:clamp(1.02rem,3vw,1.6rem)}.gallery-grid figure:nth-child(4) .photo-stamp--seal{right:auto;left:clamp(.8rem,4vw,2.1rem)}
+.venue-frame.has-welcome{grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);align-items:stretch}
+.venue-frame.has-welcome .map-art{grid-column:1;grid-row:1;min-height:0}
+.venue-frame.has-welcome .venue-copy{grid-column:1/-1;grid-row:2}
+.venue-welcome{position:relative;grid-column:2;grid-row:1;margin:0;padding:.55rem .55rem .3rem;background:#eddfcc;display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0;border-left:1px solid #d7c2a9}
+.venue-welcome img{display:block;width:100%;height:100%;max-height:395px;aspect-ratio:2/3;object-fit:contain;object-position:center bottom;background:#ede1d1}
+.venue-welcome figcaption{color:#982f26;text-align:center;font:700 1.02rem/1.2 var(--kai);padding:.35rem 0 .1rem;letter-spacing:.12em}
+.welcome-arrow{position:absolute;z-index:1;display:grid;place-items:center;left:0;top:50%;transform:translate(-50%,-50%);width:clamp(1.65rem,5vw,2.5rem);aspect-ratio:1;border:1px solid #d28d78;border-radius:50%;background:#fff6e5;color:#a13329;font:700 clamp(1rem,3vw,1.35rem)/1 Georgia,serif;box-shadow:0 2px 8px #6e342d2b}
+@media(max-width:660px){.venue-frame.has-welcome{grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr)}.venue-welcome{padding:.3rem .3rem .15rem}.venue-welcome img{max-height:235px}.venue-welcome figcaption{font-size:.88rem}.venue-frame.has-welcome .map-art{min-height:0}}
 </style>
 </head>
 <body>
@@ -122,8 +141,13 @@ dialog{color:var(--ink);width:min(calc(100% - 1.5rem),36rem);max-height:90dvh;ba
   </section>
   <section class="venue content" id="venue-card" aria-labelledby="venue-title">
     <header class="section-head" data-reveal><p class="eyebrow">Wedding Address</p><h2 id="venue-title">婚礼地点</h2></header>
-    <div class="event-card venue-frame" data-reveal>
+    <div class="event-card venue-frame" id="venue-frame" data-reveal>
       <div class="map-art" aria-hidden="true"><span class="map-river"></span><span class="map-pin"><i>囍</i></span><span class="map-caption">位置示意</span></div>
+      <figure class="venue-welcome" id="venue-welcome" hidden>
+        <span class="welcome-arrow" aria-hidden="true">←</span>
+        <img id="welcome-photo" alt="新人双手向左指引婚礼地点" loading="lazy" hidden>
+        <figcaption>婚礼见</figcaption>
+      </figure>
       <div class="venue-copy">
         <strong id="venue">花园酒店 · 宴会厅</strong>
         <p id="address">婚礼地址待填写</p>
@@ -162,9 +186,15 @@ dialog{color:var(--ink);width:min(calc(100% - 1.5rem),36rem);max-height:90dvh;ba
       <label class="field">酒店及宴会厅<input name="venue" maxlength="80" placeholder="酒店名称 · 宴会厅" required></label>
       <label class="field full">详细地址<input name="address" maxlength="120" placeholder="城市、区、街道门牌号" required></label>
       <label class="field full">邀请语（选填）<textarea name="message" maxlength="250" rows="2" placeholder="我们要结婚了。想邀请您来见证我们的婚礼。"></textarea></label>
-      <label class="field full">婚纱照（选填，最多 10 张）<input id="files" type="file" accept="image/*,.heic,.heif" aria-describedby="photo-help" multiple><span id="photo-help">每张最大 100 MB，选入后会自动压缩。</span></label>
+      <label class="field full">婚纱照（选填，最多 6 张）<input id="files" type="file" accept="image/*,.heic,.heif" aria-describedby="photo-help" multiple><span id="photo-help">每张最大 100 MB，选入后会自动压缩。</span></label>
     </div>
     <div class="photos" id="photos" aria-label="已选照片"></div>
+    <div class="field music-upload">
+      <label for="welcome-file">地点卡右侧迎宾照（选填）</label>
+      <input id="welcome-file" type="file" accept="image/*,.heic,.heif" aria-describedby="welcome-help">
+      <span id="welcome-help" class="help">选一张朝左指引的照片，最大 100 MB。迎宾照单独计算。</span>
+      <button id="remove-welcome" type="button" class="button secondary" hidden>移除迎宾照</button>
+    </div>
     <div class="field music-upload">
       <label for="music-file">背景音乐《心安之地》· 许嵩（选填）</label>
       <input id="music-file" type="file" accept=".mp3,audio/mpeg" aria-describedby="music-help">
@@ -190,8 +220,11 @@ const editor = $('editor');
 const hosted = false;
 const editKey = new URLSearchParams(location.hash.slice(1)).get('edit');
 const original = '<!doctype html>\n' + document.documentElement.outerHTML;
+const MAX_PHOTOS = 6;
 let photos = [];
 let processing = false;
+let welcomePhoto = '';
+let processingWelcome = false;
 let music = '';
 let readingMusic = false;
 const player = $('wedding-music');
@@ -352,7 +385,10 @@ function showInvitation(data, preview = false) {
   $('map').hidden = false;
   $('save-date').hidden = false;
   $('save-date').onclick = () => saveCalendar(data);
-  galleryPhotos = data.photos;
+  showPortrait('welcome-photo', data.welcomePhoto);
+  $('venue-welcome').hidden = !data.welcomePhoto;
+  $('venue-frame').classList.toggle('has-welcome', Boolean(data.welcomePhoto));
+  galleryPhotos = data.photos.slice(0, MAX_PHOTOS);
   showPortrait('cover-image', galleryPhotos[0]);
   showPortrait('intro-photo', galleryPhotos[1]);
   const calendarPhoto = galleryPhotos[2] || galleryPhotos[0];
@@ -363,8 +399,15 @@ function showInvitation(data, preview = false) {
   $('photo-prev').hidden = $('photo-next').hidden = galleryPhotos.length < 2;
   const gallery = $('gallery-grid');
   gallery.replaceChildren();
-  const stamps = new Map([[0, '囍'], [2, '喜'], [5, '囍'], [8, '喜']]);
-  data.photos.forEach((src, index) => {
+  const decorations = [
+    ['lantern', '囍', 'paper'],
+    ['flower', '佳偶', 'seal'],
+    ['fan', '喜结良缘', 'tag'],
+    ['lantern', '良辰', 'seal'],
+    ['flower', '百年好合', 'tag'],
+    ['fan', '囍', 'paper'],
+  ];
+  galleryPhotos.forEach((src, index) => {
     const figure = document.createElement('figure');
     const img = new Image();
     img.alt = '婚纱照 ' + (index + 1);
@@ -376,18 +419,20 @@ function showInvitation(data, preview = false) {
     button.append(img);
     button.addEventListener('click', () => { showPhoto(index); lightbox.showModal(); });
     figure.append(button);
-    if (stamps.has(index)) {
-      const stamp = document.createElement('span');
-      stamp.className = 'photo-stamp ' + (index % 2 ? 'photo-stamp--seal' : 'photo-stamp--paper');
-      stamp.setAttribute('aria-hidden', 'true');
-      stamp.textContent = stamps.get(index);
-      figure.append(stamp);
-    }
+    const [motif, wording, style] = decorations[index];
+    const ornament = document.createElement('span');
+    ornament.className = 'gallery-ornament gallery-ornament--' + motif;
+    ornament.setAttribute('aria-hidden', 'true');
+    const stamp = document.createElement('span');
+    stamp.className = 'photo-stamp photo-stamp--' + style;
+    stamp.setAttribute('aria-hidden', 'true');
+    stamp.textContent = wording;
+    figure.append(ornament, stamp);
     gallery.append(figure);
     reveal?.observe(figure);
     figure.setAttribute('data-reveal', '');
   });
-  $('gallery').hidden = $('gallery-link').hidden = data.photos.length === 0;
+  $('gallery').hidden = $('gallery-link').hidden = galleryPhotos.length === 0;
   $('demo').hidden = !preview;
   if (preview) $('demo').textContent = '编辑预览 · 还未生成宾客链接';
   updateMusic(data.music);
@@ -463,8 +508,8 @@ $('files').addEventListener('change', async (event) => {
   const picked = Array.from(event.target.files);
   event.target.value = '';
   if (processing || !picked.length) return;
-  if (picked.length + photos.length > 10) {
-    $('editor-status').textContent = '最多选择 10 张照片，请减少张数后重新选择。';
+  if (picked.length + photos.length > MAX_PHOTOS) {
+    $('editor-status').textContent = '最多选择 6 张照片，请减少张数后重新选择。';
     return;
   }
   processing = true;
@@ -493,6 +538,36 @@ $('files').addEventListener('change', async (event) => {
     $('editor-status').textContent = issues.join(' ');
     showPhotos();
   }
+});
+
+$('welcome-file').addEventListener('change', async (event) => {
+  const input = event.target;
+  const file = input.files[0];
+  input.value = '';
+  if (!file || processingWelcome) return;
+  if (file.size > MAX_PHOTO_BYTES) {
+    $('editor-status').textContent = '迎宾照单张不能超过 100 MB。';
+    return;
+  }
+  processingWelcome = true;
+  input.disabled = true;
+  $('editor-status').textContent = '正在处理迎宾照…';
+  try {
+    welcomePhoto = await resizePhoto(file);
+    $('remove-welcome').hidden = false;
+    $('editor-status').textContent = '迎宾照已选入。';
+  } catch {
+    $('editor-status').textContent = '迎宾照读取失败，请导出为 JPG、PNG 或 WebP 后重试。';
+  } finally {
+    processingWelcome = false;
+    input.disabled = false;
+  }
+});
+$('remove-welcome').addEventListener('click', () => {
+  if (processingWelcome) return;
+  welcomePhoto = '';
+  $('remove-welcome').hidden = true;
+  $('editor-status').textContent = '已移除迎宾照。';
 });
 
 $('music-file').addEventListener('change', (event) => {
@@ -532,6 +607,10 @@ $('remove-music').addEventListener('click', () => {
 });
 
 function formData() {
+  if (processingWelcome) {
+    $('editor-status').textContent = '迎宾照还在处理，请稍候。';
+    return null;
+  }
   if (readingMusic) {
     $('editor-status').textContent = '音乐还在读取，请稍候。';
     return null;
@@ -542,7 +621,7 @@ function formData() {
     $('editor-status').textContent = '请填写姓名、酒店和详细地址。';
     return null;
   }
-  return { ...data, photos: [...photos], ...(music ? { music } : {}) };
+  return { ...data, photos: [...photos], ...(welcomePhoto ? { welcomePhoto } : {}), ...(music ? { music } : {}) };
 }
 
 $('preview').addEventListener('click', () => {
